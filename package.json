@@ -1,0 +1,97 @@
+{
+  "name": "spideypot",
+  "productName": "SpideyPot",
+  "version": "1.0.0",
+  "description": "SpideyPot — a comic-book themed honeypot defense simulator game. Trap the bots, protect the city, unlock the hidden flag.",
+  "main": "electron/main.cjs",
+  "author": "arisef286-glitch",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://arisef286-glitch.github.io/spideypot/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arisef286-glitch/spideypot.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/",
+    "icons": "node scripts/make-icons.cjs",
+    "pack": "electron-builder --dir",
+    "dist:win": "electron-builder --win portable --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never",
+    "dist:mac": "electron-builder --mac zip --x64 --arm64 --publish never"
+  },
+  "devDependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource/bangers": "^5.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright": "^1.66.1",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "io.github.arisef286-glitch.spideypot",
+    "productName": "SpideyPot",
+    "copyright": "Copyright © 2026 SpideyPot contributors",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "web/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "SpideyPot-${version}-windows-portable-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Game",
+      "synopsis": "Comic-book honeypot defense simulator",
+      "description": "SpideyPot is a comic-book themed honeypot defense simulator. Read the clues, deploy fake servers, trap the bots, and unlock the hidden flag. 100% offline and educational.",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "SpideyPot-${version}-linux-${arch}.${ext}"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.games",
+      "artifactName": "SpideyPot-${version}-mac-${arch}.${ext}",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    }
+  }
+}

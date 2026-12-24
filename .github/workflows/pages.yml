@@ -1,0 +1,48 @@
+# ------------------------------------------------------------------
+# Deploy the web game to GitHub Pages
+# ------------------------------------------------------------------
+# Every push to "main" that changes files inside web/ (or this workflow)
+# copies the static web/ folder to GitHub Pages. There is no build step:
+# the browser runs index.html, css/styles.css and js/*.js directly.
+# ------------------------------------------------------------------
+name: Deploy Web Game to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy static web/ folder
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload web/ as the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./web
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

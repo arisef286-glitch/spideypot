@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "SpideyPot — Honeypot Defense Simulator",
+  "short_name": "SpideyPot",
+  "description": "A comic-book themed honeypot defense game. Read the clues, arm fake servers, trap the bots, and unlock the hidden flag.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060a1a",
+  "theme_color": "#0a1130",
+  "categories": ["games", "education"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
