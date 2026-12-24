@@ -14,7 +14,7 @@
   },
   "scripts": {
     "start": "electron .",
-    "test": "node --test tests/",
+    "test": "node --test tests/engine.test.js",
     "icons": "node scripts/make-icons.cjs",
     "pack": "electron-builder --dir",
     "dist:win": "electron-builder --win portable --x64 --publish never",
