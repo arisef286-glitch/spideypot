@@ -1452,11 +1452,11 @@ The browser UI and Electron app were additionally tested end to end with Playwri
 - **`main: "electron/main.cjs"`** tells Electron where to start.
 - **`scripts`** are shortcuts typed with `npm run <name>`:
   - `start` → `electron .` (run the desktop app from source)
-  - `test` → `node --test tests/` (run the rule tests)
+  - `test` → `node --test tests/engine.test.js` (run the rule tests)
   - `icons` → `node scripts/make-icons.cjs`
   - `pack` → `electron-builder --dir` (unpacked build for quick checks)
   - `dist:win` → `electron-builder --win portable --x64 --publish never`
-  - `dist:linux` → `electron-builder --linux AppImage --x64 --publish never`
+  - `dist:linux` → `electron-builder --linux --x64 --publish never` (uses the AppImage and tar.gz targets from the build config)
   - `dist:mac` → `electron-builder --mac zip --x64 --arm64 --publish never`
 - **`devDependencies`** are tools needed only while developing and building (Electron, electron-builder, Playwright, Sharp, png-to-ico, the font packages used as sources for the bundled `.woff2` files).
 - **`build`** is the electron-builder configuration:
