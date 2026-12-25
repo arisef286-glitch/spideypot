@@ -1499,7 +1499,9 @@ No build step is needed because `web/` is already plain HTML, CSS and JavaScript
   | --- | --- | --- | --- |
   | Windows | `windows-latest` | `npm run dist:win` | `release/*.exe` |
   | Linux | `ubuntu-latest` | `npm run dist:linux` | `release/*.AppImage`, `release/*.tar.gz` |
-  | macOS | `macos-latest` | `npm run dist:mac` | `release/*.zip` |
+  | macOS | `macos-26-intel` | `npm run dist:mac` | `release/*.zip` |
+
+  The macOS jobs use the Intel label (`macos-26-intel`) instead of `macos-latest`. In late 2026 GitHub's `macos-latest` is an Apple Silicon runner that is frequently cancelled before it starts because of capacity limits. An Intel Mac runner can still package both `x64` and `arm64` Electron apps as `.zip` files, so both downloads are produced either way.
 
 - Each job: checkout → Node 22 → `npm ci` (clean install from `package-lock.json`) → `node node_modules/electron/install.js` (safety net in case npm skipped Electron's binary download) → `npm test` → the build command with `CSC_IDENTITY_AUTO_DISCOVERY: 'false'` (do not look for an Apple signing certificate) → `actions/upload-artifact@v4`.
 - **`fail-fast: false`** means if one OS build fails, the other two still finish so you can see every problem at once.

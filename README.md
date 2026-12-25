@@ -75,7 +75,7 @@ Grab a build from the [latest release](https://github.com/arisef286-glitch/spide
 | System | File | Notes |
 | --- | --- | --- |
 | **Windows 10/11** (64-bit) | [`SpideyPot-1.0.0-windows-portable-x64.exe`](https://github.com/arisef286-glitch/spideypot/releases/download/v1.0.0/SpideyPot-1.0.0-windows-portable-x64.exe) | Portable app: double-click it, nothing to install. |
-| **Linux** (64-bit) | [`SpideyPot-1.0.0-linux-x64.AppImage`](https://github.com/arisef286-glitch/spideypot/releases/download/v1.0.0/SpideyPot-1.0.0-linux-x64.AppImage) | Run `chmod +x SpideyPot-1.0.0-linux-x64.AppImage` first, then double-click or run it from a terminal. |
+| **Linux** (64-bit) | [`SpideyPot-1.0.0-linux-x86_64.AppImage`](https://github.com/arisef286-glitch/spideypot/releases/download/v1.0.0/SpideyPot-1.0.0-linux-x86_64.AppImage) | Run `chmod +x SpideyPot-1.0.0-linux-x86_64.AppImage` first, then double-click or run it from a terminal. |
 | **Linux** (alternative) | [`SpideyPot-1.0.0-linux-x64.tar.gz`](https://github.com/arisef286-glitch/spideypot/releases/download/v1.0.0/SpideyPot-1.0.0-linux-x64.tar.gz) | Extract it, then run the `SpideyPot` executable inside. |
 | **macOS** (Intel) | [`SpideyPot-1.0.0-mac-x64.zip`](https://github.com/arisef286-glitch/spideypot/releases/download/v1.0.0/SpideyPot-1.0.0-mac-x64.zip) | Unzip and open `SpideyPot.app`. |
 | **macOS** (Apple Silicon) | [`SpideyPot-1.0.0-mac-arm64.zip`](https://github.com/arisef286-glitch/spideypot/releases/download/v1.0.0/SpideyPot-1.0.0-mac-arm64.zip) | Unzip and open `SpideyPot.app`. |
@@ -242,7 +242,7 @@ The browser UI was also tested end to end with Playwright (Edge/Chromium and the
 ## Deploying and releasing (for the repo owner)
 
 - **Web:** Every push to `main` that changes `web/**` triggers `.github/workflows/pages.yml`, which uploads `web/` as a GitHub Pages artifact. In the repository settings, **Pages → Build and deployment → Source** must be set to **GitHub Actions**.
-- **Desktop:** Push a version tag such as `v1.0.0`. `.github/workflows/build-desktop.yml` runs tests and builds on `windows-latest`, `ubuntu-latest` and `macos-latest`, then a single release job downloads every artifact and publishes the GitHub Release.
+- **Desktop:** Push a version tag such as `v1.0.0`. `.github/workflows/build-desktop.yml` runs tests and builds on `windows-latest`, `ubuntu-latest` and `macos-26-intel`, then a single release job downloads every artifact and publishes the GitHub Release. (The workflow uses the Intel macOS label because GitHub's Apple Silicon `macos-latest` runners are often never assigned during capacity crunches. Electron Builder still builds both the x64 and arm64 `.zip` files from the Intel runner.)
 
 ```bash
 git tag v1.0.0

@@ -38,8 +38,12 @@ jobs:
             paths: |
               release/*.AppImage
               release/*.tar.gz
+          # macOS 26 on Intel. In late 2026 "macos-latest" is an Apple Silicon
+          # runner that is often never assigned because of capacity limits.
+          # Intel runners are far more reliable, and electron-builder can build
+          # both the x64 and arm64 .zip files from either kind of Mac.
           - name: macOS
-            os: macos-latest
+            os: macos-26-intel
             command: npm run dist:mac
             artifact: SpideyPot-macos
             paths: |
@@ -112,7 +116,7 @@ jobs:
             | System | File | How to use |
             | --- | --- | --- |
             | Windows 10/11 (64-bit) | `SpideyPot-*-windows-portable-x64.exe` | Double-click it. Nothing to install. |
-            | Linux (64-bit) | `SpideyPot-*-linux-x64.AppImage` | Make it executable (`chmod +x`), then run it. |
+            | Linux (64-bit) | `SpideyPot-*-linux-x86_64.AppImage` | Make it executable (`chmod +x`), then run it. |
             | Linux (alternative) | `SpideyPot-*-linux-x64.tar.gz` | Extract, then run `SpideyPot`. |
             | macOS (Intel) | `SpideyPot-*-mac-x64.zip` | Unzip and open `SpideyPot.app`. |
             | macOS (Apple Silicon) | `SpideyPot-*-mac-arm64.zip` | Unzip and open `SpideyPot.app`. |
