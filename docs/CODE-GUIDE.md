@@ -762,13 +762,25 @@ oscillator.stop(when + duration + 0.03);
 
 ### 7.3 Why `unlock()` exists
 
-Modern browsers do not let a website make noise before the user has interacted with it (that would be super annoying). So `sound.js` waits for a real click or tap before creating the `AudioContext`:
+Modern browsers do not let a website make noise before the user has interacted with it (that would be super annoying). So `sound.js` exposes an `unlock()` function, and `app.js` calls it after a real click or tap:
 
 ```js
+// inside sound.js
+function unlock() {
+  if (!audioContext) {
+    const AudioCtor = root.AudioContext || root.webkitAudioContext;
+    if (!AudioCtor) return null;
+    audioContext = new AudioCtor();
+  }
+  if (audioContext.state === 'suspended') audioContext.resume();
+  return audioContext;
+}
+
+// inside app.js (bindEvents)
 document.addEventListener('pointerdown', function () { Sound.unlock(); }, { once: true });
 ```
 
-`unlock()` creates the audio context the first time, and resumes it if it is suspended. Settings saved from a previous visit can turn the sound on without breaking this rule, because `setEnabled` does not create the context by itself.
+`unlock()` creates the audio context the first time, and resumes it if it is suspended. The app also calls `Sound.unlock()` in button handlers like `startGame()` and `launchWave()`. Settings saved from a previous visit can turn the sound on without breaking this rule, because `setEnabled` only stores a boolean and does not create the context by itself.
 
 The final `stop()` is an empty placeholder for future looping sounds; short notes stop on their own.
 
